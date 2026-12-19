@@ -88,3 +88,139 @@ body {
     linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
     linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
 }
+
+/* Hero portrait halo: slow conic sweep instead of a pulse */
+.halo-ring {
+  background: conic-gradient(from 0deg, #8b5cf6, #06b6d4, #ec4899, #8b5cf6);
+  animation: halo-spin 9s linear infinite;
+}
+@keyframes halo-spin {
+  to { transform: rotate(1turn); }
+}
+
+/* ── Intro: name rises, a light seam draws across, then the screen splits open (2.3s) ── */
+html[data-intro='play'] { overflow: hidden; }
+
+.intro {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  animation: intro-hide 0s linear 2.3s forwards; /* no-JS fallback: gone once the split ends */
+}
+html[data-intro='skip'] .intro { display: none; }
+html[data-intro='done'] .intro {
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.45s ease, visibility 0s linear 0.45s;
+}
+@keyframes intro-hide { to { visibility: hidden; } }
+
+.intro-panel {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 0 1.5rem;
+  background-color: var(--background);
+  will-change: transform;
+}
+.intro-panel--top {
+  top: 0;
+  justify-content: flex-end;
+  padding-bottom: clamp(1.1rem, 3vh, 1.75rem);
+  background-image: radial-gradient(ellipse 60% 45% at 50% 100%, rgba(139, 92, 246, 0.12), transparent 70%);
+  animation: intro-split-top 0.75s cubic-bezier(0.76, 0, 0.24, 1) 1.55s both;
+}
+.intro-panel--bottom {
+  bottom: 0;
+  justify-content: flex-start;
+  padding-top: clamp(1.1rem, 3vh, 1.75rem);
+  background-image: radial-gradient(ellipse 60% 45% at 50% 0%, rgba(6, 182, 212, 0.08), transparent 70%);
+  animation: intro-split-bottom 0.75s cubic-bezier(0.76, 0, 0.24, 1) 1.55s both;
+}
+@keyframes intro-split-top { to { transform: translateY(-100%); } }
+@keyframes intro-split-bottom { to { transform: translateY(100%); } }
+
+.intro-kicker,
+.intro-role {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: clamp(0.62rem, 1.6vw, 0.75rem);
+  text-transform: uppercase;
+  color: #a1a1aa;
+  animation: intro-track 1s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.intro-kicker {
+  color: #a78bfa;
+  margin-bottom: 0.9rem;
+  animation-delay: 0.1s;
+}
+.intro-role { animation-delay: 0.8s; }
+@keyframes intro-track {
+  from { opacity: 0; letter-spacing: 0.6em; }
+  to { opacity: 1; letter-spacing: 0.3em; }
+}
+
+.intro-name {
+  font-size: clamp(2.6rem, 9vw, 6.5rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  color: #fafafa;
+}
+.intro-word {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+  padding: 0 0.04em 0.1em;
+}
+.intro-word > span {
+  display: inline-block;
+  animation: intro-rise 0.95s cubic-bezier(0.16, 1, 0.3, 1) 0.2s both;
+}
+.intro-word + .intro-word > span { animation-delay: 0.3s; }
+@keyframes intro-rise { from { transform: translateY(110%); } }
+
+.intro-seam {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 1px;
+  margin-top: -0.5px;
+  background: linear-gradient(90deg, transparent, #8b5cf6 18%, #06b6d4 50%, #ec4899 82%, transparent);
+  box-shadow: 0 0 18px 1px rgba(139, 92, 246, 0.55);
+  animation: intro-seam 2.3s both;
+}
+@keyframes intro-seam {
+  0%, 24% { opacity: 0; transform: scaleX(0); animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1); }
+  25% { opacity: 1; transform: scaleX(0); animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1); }
+  52% { transform: scaleX(0.34); animation-timing-function: cubic-bezier(0.7, 0, 0.3, 1); }
+  67% { opacity: 1; transform: scaleX(1); }
+  100% { opacity: 0; transform: scaleX(1); }
+}
+
+.intro-glow {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 46vh;
+  margin-top: -23vh;
+  background: radial-gradient(ellipse 55% 50% at 50% 50%, rgba(139, 92, 246, 0.28), rgba(6, 182, 212, 0.08) 45%, transparent 72%);
+  pointer-events: none;
+  animation: intro-glow 0.9s ease-out 1.45s both;
+}
+@keyframes intro-glow {
+  0% { opacity: 0; transform: scaleY(0.05); }
+  35% { opacity: 1; }
+  100% { opacity: 0; transform: scaleY(1.6); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .intro { display: none; }
+  .halo-ring { animation: none; }
+}

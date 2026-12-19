@@ -115,7 +115,7 @@ export default function InteractiveCursor() {
               scale: isClicking ? 0.8 : isHovered ? 1.6 : 1,
               opacity: isVisible ? (isHovered ? 0.9 : 0.6) : 0,
               borderColor: isHovered ? 'rgba(56, 189, 248, 0.85)' : 'rgba(167, 139, 250, 0.6)',
-              backgroundColor: isHovered ? 'rgba(139, 92, 246, 0.1)' : 'transparent',
+              backgroundColor: isHovered ? 'rgba(139, 92, 246, 0.1)' : 'rgba(139, 92, 246, 0)',
             }}
             transition={{
               scale: { type: 'spring', damping: 20, stiffness: 300 },

@@ -2,23 +2,44 @@
 
 import { useState } from 'react';
 import Image from 'next/image';
-import { motion } from 'framer-motion';
+import { motion, type Variants } from 'framer-motion';
 import { Download, Mail, Phone, Code2, FileText, Check, Copy } from 'lucide-react';
 import Magnetic from './MagneticButton';
+import { useIntroReady } from '@/lib/intro';
+import { projects } from '@/data/projects';
+
+const EASE = [0.16, 1, 0.3, 1] as const;
+
+// Staggered blur-to-sharp entrance, started as the intro splits open.
+const container: Variants = {
+  hidden: {},
+  show: { transition: { staggerChildren: 0.1, delayChildren: 0.1 } },
+};
+const item: Variants = {
+  hidden: { opacity: 0, y: 24, filter: 'blur(8px)' },
+  show: { opacity: 1, y: 0, filter: 'blur(0px)', transition: { duration: 0.8, ease: EASE } },
+};
+const portrait: Variants = {
+  hidden: { opacity: 0, scale: 0.85, filter: 'blur(10px)' },
+  show: { opacity: 1, scale: 1, filter: 'blur(0px)', transition: { duration: 0.9, ease: EASE } },
+};
 
 export default function Hero() {
   const [copiedEmail, setCopiedEmail] = useState(false);
+  const introReady = useIntroReady();
 
-  const handleCopyEmail = (e: React.MouseEvent) => {
-    e.preventDefault();
+  const handleCopyEmail = () => {
     navigator.clipboard.writeText('nabil12e4@gmail.com');
     setCopiedEmail(true);
     setTimeout(() => setCopiedEmail(false), 2000);
   };
 
   return (
-    <section
+    <motion.section
       id="home"
+      variants={container}
+      initial="hidden"
+      animate={introReady ? 'show' : 'hidden'}
       className="relative w-full max-w-7xl mx-auto px-6 pt-32 pb-20 md:pt-40 md:pb-28 flex flex-col items-center justify-center text-center z-10"
     >
       {/* Background Decorative Rings & Ambient Gradients */}
@@ -27,33 +48,27 @@ export default function Hero() {
 
       {/* Availability Status Badge */}
       <motion.div
-        initial={{ opacity: 0, y: -15 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.5 }}
-        className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-zinc-900/90 border border-zinc-800 text-xs text-zinc-300 mb-8 backdrop-blur-md shadow-inner"
+        variants={item}
+        className="inline-flex flex-wrap items-center justify-center gap-x-2.5 gap-y-0.5 px-4 py-1.5 rounded-2xl sm:rounded-full bg-zinc-900/90 border border-zinc-800 text-xs text-zinc-300 mb-8 backdrop-blur-md shadow-inner"
       >
         <span className="relative flex h-2 w-2">
           <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
           <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
         </span>
         <span className="font-medium text-zinc-200">Final-Year CSE @ DIU</span>
-        <span className="text-zinc-600">•</span>
-        <span className="text-zinc-400">Open to Full-Stack & Applied AI Roles</span>
+        <span className="hidden sm:inline text-zinc-600">•</span>
+        <span className="basis-full sm:basis-auto text-zinc-400">Open to Full-Stack & Applied AI Roles</span>
       </motion.div>
 
       {/* Profile Image with Ambient Halo */}
-      <motion.div
-        initial={{ scale: 0.85, opacity: 0 }}
-        animate={{ scale: 1, opacity: 1 }}
-        transition={{ duration: 0.6, ease: 'easeOut' }}
-        className="relative mb-8 group"
-      >
-        <div className="absolute -inset-1.5 bg-gradient-to-r from-violet-600 via-cyan-500 to-pink-500 rounded-full blur-md opacity-50 group-hover:opacity-85 transition duration-700 animate-pulse"></div>
+      <motion.div variants={portrait} className="relative mb-8 group">
+        <div className="absolute -inset-1.5 halo-ring rounded-full blur-md opacity-60 group-hover:opacity-90 transition-opacity duration-700"></div>
         <div className="relative w-36 h-36 md:w-44 md:h-44 rounded-full overflow-hidden border-2 border-white/20 ring-4 ring-zinc-950 shadow-2xl">
           <Image
             src="/profile.jpg"
             alt="Hasin Ishruq"
             fill
+            sizes="(min-width: 768px) 176px, 144px"
             className="object-cover transform group-hover:scale-105 transition-transform duration-500"
             priority
           />
@@ -61,12 +76,7 @@ export default function Hero() {
       </motion.div>
 
       {/* Main Title & Subtitles */}
-      <motion.div
-        initial={{ opacity: 0, y: 15 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.6, delay: 0.1 }}
-        className="max-w-4xl"
-      >
+      <motion.div variants={item} className="max-w-4xl">
         <h2 className="text-sm md:text-base font-mono uppercase tracking-[0.25em] text-violet-400 mb-3">
           HASIN ISHRUQ
         </h2>
@@ -82,10 +92,8 @@ export default function Hero() {
 
       {/* Primary Action Buttons with Magnetic physics */}
       <motion.div
-        initial={{ opacity: 0, y: 15 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.6, delay: 0.2 }}
-        className="flex flex-wrap items-center justify-center gap-3.5 w-full max-w-2xl mb-12"
+        variants={item}
+        className="flex flex-wrap items-center justify-center gap-3.5 w-full max-w-3xl mb-12"
       >
         {/* CV Download Button */}
         <Magnetic strength={0.25}>
@@ -139,9 +147,7 @@ export default function Hero() {
 
       {/* Social / Contact Quick Badges */}
       <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ duration: 0.6, delay: 0.3 }}
+        variants={item}
         className="flex flex-wrap items-center justify-center gap-3 text-xs text-zinc-400 mb-14"
       >
         <a
@@ -156,21 +162,20 @@ export default function Hero() {
           github.com/ishruq1317
         </a>
 
-        <div className="relative group">
-          <a
-            href="mailto:nabil12e4@gmail.com"
-            className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-zinc-900/80 border border-zinc-800 hover:border-zinc-700 hover:text-white transition-colors"
-          >
+        <div className="flex items-center gap-1 pl-3.5 pr-2 py-1.5 rounded-lg bg-zinc-900/80 border border-zinc-800 hover:border-zinc-700 transition-colors">
+          <a href="mailto:nabil12e4@gmail.com" className="flex items-center gap-1.5 hover:text-white transition-colors">
             <Mail size={13} className="text-violet-400" />
             nabil12e4@gmail.com
-            <button
-              onClick={handleCopyEmail}
-              className="ml-1 text-zinc-500 hover:text-white"
-              title="Copy email"
-            >
-              {copiedEmail ? <Check size={12} className="text-emerald-400" /> : <Copy size={12} />}
-            </button>
           </a>
+          <button
+            type="button"
+            onClick={handleCopyEmail}
+            className="ml-1 p-0.5 text-zinc-500 hover:text-white"
+            title="Copy email"
+            aria-label="Copy email address"
+          >
+            {copiedEmail ? <Check size={12} className="text-emerald-400" /> : <Copy size={12} />}
+          </button>
         </div>
 
         <a
@@ -184,14 +189,12 @@ export default function Hero() {
 
       {/* Key Metric Highlights Bento Banner */}
       <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.6, delay: 0.4 }}
+        variants={item}
         className="w-full max-w-5xl grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4 text-left"
       >
         <div className="glass p-5 rounded-2xl border border-zinc-800/80 relative overflow-hidden group hover:border-violet-500/30 transition-colors">
-          <div className="text-2xl sm:text-3xl font-extrabold text-white mb-1">9</div>
-          <div className="text-xs text-zinc-400">Production & Open-Source Projects on GitHub</div>
+          <div className="text-2xl sm:text-3xl font-extrabold text-white mb-1">{projects.length}</div>
+          <div className="text-xs text-zinc-400">Shipped Projects on GitHub, Each With a Live Demo</div>
         </div>
 
         <div className="glass p-5 rounded-2xl border border-zinc-800/80 relative overflow-hidden group hover:border-cyan-500/30 transition-colors">
@@ -206,9 +209,9 @@ export default function Hero() {
 
         <div className="glass p-5 rounded-2xl border border-zinc-800/80 relative overflow-hidden group hover:border-pink-500/30 transition-colors">
           <div className="text-2xl sm:text-3xl font-extrabold text-pink-400 mb-1">Top 50</div>
-          <div className="text-xs text-zinc-400">ACM Contest Finalist (UTA & Take-Off)</div>
+          <div className="text-xs text-zinc-400">Programming Contest Finalist (UTA & Take-Off)</div>
         </div>
       </motion.div>
-    </section>
+    </motion.section>
   );
 }

@@ -4,19 +4,22 @@ import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Download, Menu, X, ArrowUpRight } from 'lucide-react';
+import { Menu, X, ArrowUpRight } from 'lucide-react';
 import Magnetic from './MagneticButton';
+import { useIntroReady } from '@/lib/intro';
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const pathname = usePathname();
+  const introReady = useIntroReady();
 
   useEffect(() => {
     const handleScroll = () => {
       setScrolled(window.scrollY > 40);
     };
-    window.addEventListener('scroll', handleScroll);
+    handleScroll(); // restored scroll position on reload fires no scroll event
+    window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
@@ -31,8 +34,8 @@ export default function Navbar() {
     <>
       <motion.nav
         initial={{ y: -80, opacity: 0 }}
-        animate={{ y: 0, opacity: 1 }}
-        transition={{ duration: 0.5, ease: 'easeOut' }}
+        animate={introReady ? { y: 0, opacity: 1 } : { y: -80, opacity: 0 }}
+        transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1], delay: 0.35 }}
         className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
           scrolled
             ? 'bg-zinc-950/85 backdrop-blur-xl border-b border-zinc-800/80 py-3.5 shadow-2xl shadow-black/40'
@@ -73,19 +76,6 @@ export default function Navbar() {
 
           {/* Action CTAs */}
           <div className="hidden sm:flex items-center gap-3">
-            <Magnetic strength={0.2}>
-              <a
-                href="/Hasin_Ishruq_CV.pdf"
-                download="Hasin_Ishruq_CV.pdf"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center gap-2 px-4 py-2 rounded-full text-xs font-semibold bg-violet-600/15 text-violet-300 border border-violet-500/30 hover:bg-violet-600 hover:text-white hover:border-violet-600 transition-all shadow-sm shadow-violet-500/20 active:scale-95"
-              >
-                <Download size={14} className="stroke-[2.5]" />
-                Download CV
-              </a>
-            </Magnetic>
-
             <Magnetic strength={0.2}>
               <Link
                 href="/contact"
@@ -137,17 +127,6 @@ export default function Navbar() {
             </div>
 
             <div className="pt-3 border-t border-zinc-800 flex flex-col sm:hidden gap-2">
-              <a
-                href="/Hasin_Ishruq_CV.pdf"
-                download="Hasin_Ishruq_CV.pdf"
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={() => setMobileMenuOpen(false)}
-                className="flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold bg-zinc-900 text-zinc-200 border border-zinc-700"
-              >
-                <Download size={15} />
-                Download CV
-              </a>
               <Link
                 href="/contact"
                 onClick={() => setMobileMenuOpen(false)}

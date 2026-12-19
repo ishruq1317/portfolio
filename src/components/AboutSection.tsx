@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useRef } from 'react';
+import Link from 'next/link';
 import { motion, useMotionTemplate, useMotionValue } from 'framer-motion';
 import { Brain, Layers, ShieldCheck, ArrowUpRight } from 'lucide-react';
 
@@ -90,7 +91,7 @@ export default function AboutSection() {
 
           <div className="relative z-10 pt-6 mt-6 border-t border-zinc-800/80 flex items-center gap-2 text-xs text-zinc-400">
             <ShieldCheck size={16} className="text-emerald-400" />
-            <span>DIU Dean&apos;s List Award (2026) • GPA 5.00/5.00 HSC & SSC</span>
+            <span>CGPA 3.88 / 4.00 • DIU Dean&apos;s List Award (2026) • GPA 5.00/5.00 HSC & SSC</span>
           </div>
         </motion.div>
 
@@ -156,13 +157,13 @@ export default function AboutSection() {
           </div>
 
           <div className="relative z-10 mt-6 pt-4 border-t border-zinc-800/60">
-            <a
-              href="#contact"
+            <Link
+              href="/contact"
               className="text-xs text-zinc-400 hover:text-white flex items-center justify-between group/link"
             >
               <span>Interested in collaborating?</span>
               <ArrowUpRight size={14} className="group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5 transition-transform" />
-            </a>
+            </Link>
           </div>
         </motion.div>
       </div>

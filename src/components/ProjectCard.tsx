@@ -8,6 +8,7 @@ export interface ProjectItem {
   id: string;
   title: string;
   subtitle?: string;
+  highlight?: string;
   description: string;
   tech: string[];
   githubLink?: string;
@@ -20,6 +21,7 @@ export interface ProjectItem {
 export default function ProjectCard({
   title,
   subtitle,
+  highlight,
   description,
   tech,
   githubLink,
@@ -67,12 +69,16 @@ export default function ProjectCard({
       ref={cardRef}
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
+      initial={{ opacity: 0, y: 28 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      exit={{ opacity: 0, scale: 0.97 }}
+      viewport={{ once: true, margin: '-60px' }}
       style={{
         rotateX: springTiltX,
         rotateY: springTiltY,
         transformStyle: 'preserve-3d',
       }}
-      transition={{ type: 'spring', damping: 25, stiffness: 200 }}
+      transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
       className={`group relative rounded-3xl glass-card overflow-hidden border border-zinc-800/80 hover:border-violet-500/50 flex flex-col justify-between transition-colors duration-300 ${
         featured ? 'md:col-span-2 bg-gradient-to-br from-zinc-900/90 via-zinc-950/80 to-zinc-900/90' : 'bg-zinc-950/70'
       }`}
@@ -93,12 +99,20 @@ export default function ProjectCard({
               </span>
             )}
 
+            <div className="flex flex-wrap items-center gap-2">
             {featured && (
               <span className="inline-flex items-center gap-1.5 text-[11px] font-mono uppercase tracking-wider text-cyan-300 font-semibold px-3 py-1 rounded-full bg-cyan-950/60 border border-cyan-800/50 shadow-sm shadow-cyan-950">
                 <Sparkles size={12} className="text-cyan-400" />
-                Featured Architecture
+                Featured Project
               </span>
             )}
+
+            {highlight && (
+              <span className="text-[11px] font-mono uppercase tracking-wider text-emerald-300 font-semibold px-2.5 py-1 rounded-full bg-emerald-950/50 border border-emerald-800/50">
+                {highlight}
+              </span>
+            )}
+            </div>
           </div>
 
           <h3 className="text-xl sm:text-2xl font-bold text-white mb-3 group-hover:text-violet-300 transition-colors">
@@ -159,7 +173,7 @@ export default function ProjectCard({
                 className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-semibold text-emerald-300 bg-emerald-950/40 hover:bg-emerald-900/50 border border-emerald-800/50 transition-all active:scale-95"
               >
                 <ExternalLink size={13} />
-                Live Demo / API
+                Live Demo
               </a>
             )}
           </div>

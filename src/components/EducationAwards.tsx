@@ -10,7 +10,7 @@ export default function EducationAwards() {
       location: 'Savar, Dhaka, Bangladesh',
       degree: 'B.Sc. in Computer Science and Engineering (C.S.E)',
       timeline: 'Expected Graduation 2026',
-      status: 'Final-year student',
+      status: 'Final year · CGPA 3.88 / 4.00',
       highlights: 'Department of Computer Science & Engineering. Recipient of Dean\'s List Award (2026).',
     },
     {
@@ -206,26 +206,26 @@ export default function EducationAwards() {
                 <tr className="hover:bg-zinc-900/40 transition-colors">
                   <td className="p-3.5 font-medium text-white border-r border-zinc-800">B.Sc. in Computer Science &amp; Engineering</td>
                   <td className="p-3.5 border-r border-zinc-800">Daffodil International University (DIU)</td>
-                  <td className="p-3.5 border-r border-zinc-800 text-cyan-400 font-mono">2023 &ndash; Present</td>
-                  <td className="p-3.5">CGPA 3.88 / 4.00, Medical AI &amp; Full-Stack Systems</td>
+                  <td className="p-3.5 border-r border-zinc-800 text-cyan-400 font-mono">Final Year (Exp. 2026)</td>
+                  <td className="p-3.5">CGPA 3.88 / 4.00 &bull; Dean&apos;s List Award (2026) &bull; Medical AI &amp; Full-Stack Systems</td>
                 </tr>
                 <tr className="hover:bg-zinc-900/40 transition-colors">
                   <td className="p-3.5 font-medium text-white border-r border-zinc-800">Higher Secondary Certificate (HSC)</td>
                   <td className="p-3.5 border-r border-zinc-800">Science Group (Savar Model College)</td>
                   <td className="p-3.5 border-r border-zinc-800 text-emerald-400 font-mono">Completed (2021)</td>
-                  <td className="p-3.5">Distinction in Mathematics &amp; Physics (GPA 5.00 / 5.00)</td>
+                  <td className="p-3.5">GPA 5.00 / 5.00</td>
                 </tr>
                 <tr className="hover:bg-zinc-900/40 transition-colors">
                   <td className="p-3.5 font-medium text-white border-r border-zinc-800">Secondary School Certificate (SSC)</td>
                   <td className="p-3.5 border-r border-zinc-800">Science Group (Radio Colony Model School)</td>
                   <td className="p-3.5 border-r border-zinc-800 text-emerald-400 font-mono">Completed (2019)</td>
-                  <td className="p-3.5">Foundation in Analytical Sciences (GPA 5.00 / 5.00)</td>
+                  <td className="p-3.5">GPA 5.00 / 5.00</td>
                 </tr>
                 <tr className="hover:bg-zinc-900/40 transition-colors">
-                  <td className="p-3.5 font-medium text-white border-r border-zinc-800">Competitive Programming &amp; Hackathons</td>
-                  <td className="p-3.5 border-r border-zinc-800">ICPC / Intra-University Contests</td>
-                  <td className="p-3.5 border-r border-zinc-800 text-violet-400 font-mono">Active</td>
-                  <td className="p-3.5">Algorithmic Problem Solving &amp; System Design</td>
+                  <td className="p-3.5 font-medium text-white border-r border-zinc-800">Competitive Programming</td>
+                  <td className="p-3.5 border-r border-zinc-800">DIU ACM Wing &amp; DIU Computer Programming Club</td>
+                  <td className="p-3.5 border-r border-zinc-800 text-violet-400 font-mono">Spring 2023 &ndash; Spring 2024</td>
+                  <td className="p-3.5">Finalist (Top 50): Unlock the Algorithm (UTA) Spring 2024 &bull; Take-Off Programming Contest Spring 2023</td>
                 </tr>
               </tbody>
             </table>
