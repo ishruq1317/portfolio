@@ -63,7 +63,7 @@
 
 | | Feature | Details |
 | :-: | :-- | :-- |
-| 🎬 | **Opening sequence** | The name rises, a violet-cyan-pink light seam draws across the screen, and the page splits open along it. About 2.3 s, pure CSS so it starts on first paint, shown once per session, skipped by any click, key or scroll, and never shown when the OS asks for reduced motion. |
+| 🎬 | **Opening sequence** | The name pulls into focus over a faint grid while a band of light glints through it, a violet-cyan-pink seam draws across the screen and flares white-hot, and the page splits open along it as the text dissolves away. About 2.3 s, pure CSS so it starts on first paint, plays on every visit and refresh, skipped by any click, key or scroll, and never shown when the OS asks for reduced motion. |
 | 🌫️ | **Choreographed entrance** | As the screen opens, the hero resolves from blur to sharp in a staggered sequence, and the navigation glides in after it. |
 | 🧲 | **Tactile motion** | Spring-damped cursor ring with ambient light, magnetic call-to-action buttons, 3D tilt and cursor spotlight on project cards, a rotating conic halo on the portrait, and a scroll-progress hairline. |
 | 🗂️ | **Filterable work** | 16 project cards driven by one typed data file (`src/data/projects.ts`), filtered by *Medical AI & ML*, *Full-Stack & Data* and *Web & UI*, each with live-demo and code links. |
@@ -156,8 +156,8 @@ The intro is a CSS-only overlay, so it starts on first paint with no JavaScript.
 ```mermaid
 stateDiagram-v2
   direction LR
-  [*] --> skip: seen this session / reduced motion
-  [*] --> play: first visit
+  [*] --> skip: reduced motion
+  [*] --> play: every load / refresh
   play --> open: seam splits (1.55 s)
   open --> done: panels clear (2.3 s)
   play --> done: click · key · scroll · touch
@@ -208,7 +208,7 @@ npm run dev        # http://localhost:3000
 | `npm run build` | Production build (all routes prerendered) |
 | `npm run start` | Serve the production build |
 
-> Tip: the intro plays once per browser session. To see it again, open a new tab or run `sessionStorage.clear()` in the console and reload.
+> Tip: the intro plays on every load and refresh; any click, key or scroll skips it.
 
 ---
 
